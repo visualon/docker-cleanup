@@ -110,10 +110,13 @@ export async function publish(_config, context) {
   const image = env('IMAGE');
   const channel = branch.channel ? branch.channel.replace('maint/', '') : 'latest';
 
-  // `docker manifest create` can't use images of another repository
+  // `docker manifest create` can't use images of another repository or
+  // manifest lists, so copy the image manifests as they are
   const images = targets.map((target) => `${image}:${nextRelease.version}-${target}`);
   for (const [i, target] of targets.entries()) {
-    await withRetries(logger, `Copying ${images[i]}`, () => docker('buildx', 'imagetools', 'create', '--tag', images[i], source(target, nextRelease.gitHead)));
+    await withRetries(logger, `Copying ${images[i]}`, () =>
+      docker('buildx', 'imagetools', 'create', '--prefer-index=false', '--tag', images[i], source(target, nextRelease.gitHead)),
+    );
   }
 
   // `docker manifest create` keeps the windows `os.version`, so hosts pull the
