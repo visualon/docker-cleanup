@@ -10,7 +10,7 @@ ARG DOCKER_VERSION=28.5.2
 # renovate: datasource=github-tags depName=busybox-w32 packageName=rmyorston/busybox-w32 versioning=regex:^FRP-(?<major>\d+)-g[0-9a-f]+$
 ARG BUSYBOX_VERSION=FRP-6354-g5f09fb446
 
-FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS build
+FROM --platform=$BUILDPLATFORM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS build
 
 #=================
 # linux build
@@ -61,7 +61,7 @@ COPY docker-prune.sh /build/docker-prune.sh
 #=================
 # linux
 #=================
-FROM alpine:3.25@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc AS linux
+FROM alpine:3.25@sha256:deacde40308b959536d03736c06b3d40e090189155a25fe244ec5c606cf9dc2e AS linux
 
 RUN apk add --no-cache ca-certificates tzdata dumb-init
 
