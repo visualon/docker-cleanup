@@ -2,7 +2,7 @@
 # The Windows stages only copy files, because a Linux host can't run Windows RUN steps.
 
 # renovate: datasource=github-releases depName=docuum packageName=stepchowfun/docuum
-ARG DOCUUM_VERSION=0.27.4
+ARG DOCUUM_VERSION=0.27.5
 
 # renovate: datasource=github-releases depName=docker packageName=moby/moby
 ARG DOCKER_VERSION=28.5.2
